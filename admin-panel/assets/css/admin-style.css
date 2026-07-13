@@ -1,0 +1,304 @@
+* { 
+    box-sizing: border-box; 
+    margin: 0; 
+    padding: 0; 
+}
+
+body { 
+    font-family: 'Segoe UI', Arial, sans-serif; 
+    background-color: #f4f6f9; 
+    color: #333; 
+    overflow-x: hidden; 
+}
+
+.app-container { 
+    display: flex; 
+    min-height: 100vh; 
+    width: 100vw; 
+}
+
+/* Sidebar Area */
+.sidebar { 
+    width: 260px; 
+    background-color: #1e293b; 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    bottom: 0; 
+    z-index: 1040; 
+    display: flex; 
+    flex-direction: column; 
+    box-shadow: 2px 0 10px rgba(0,0,0,0.1); 
+    transition: transform 0.3s ease; 
+}
+
+.sidebar-brand { 
+    padding: 24px; 
+    border-bottom: 1px solid #334155; 
+    color: #fff; 
+    font-size: 20px; 
+    font-weight: bold; 
+}
+
+.sidebar-menu { 
+    list-style: none; 
+    padding: 15px 0; 
+}
+
+.sidebar-item a { 
+    display: block; 
+    padding: 12px 24px; 
+    color: #94a3b8; 
+    text-decoration: none; 
+    font-weight: 500; 
+    transition: all 0.2s; 
+    margin: 4px 12px; 
+    border-radius: 6px; 
+}
+
+.sidebar-item a:hover { 
+    color: #fff; 
+    background-color: #334155; 
+}
+
+.sidebar-item a.active { 
+    color: #fff; 
+    background-color: #2563eb; 
+}
+
+/* Main Content Wrapper */
+.main-wrapper { 
+    flex: 1; 
+    margin-left: 260px; 
+    display: flex; 
+    flex-direction: column; 
+    min-width: 0; 
+    transition: margin 0.3s ease; 
+}
+
+.top-navbar { 
+    height: 70px; 
+    background-color: #fff; 
+    box-shadow: 0 2px 4px rgba(0,0,0,0.04); 
+    display: flex; 
+    align-items: center; 
+    justify-content: space-between; 
+    padding: 0 30px; 
+}
+
+.menu-toggle { 
+    display: none; 
+    background-color: #f8fafc; 
+    border: 1px solid #cbd5e1; 
+    padding: 8px 14px; 
+    border-radius: 6px; 
+    cursor: pointer; 
+    font-size: 14px; 
+    font-weight: 600; 
+    color: #475569; 
+    outline: none; 
+}
+
+.menu-toggle:hover { 
+    background-color: #f1f5f9; 
+}
+
+.user-profile { 
+    font-weight: 600; 
+    color: #4b5563; 
+}
+
+.main-content { 
+    padding: 40px; 
+    flex: 1; 
+}
+
+.sidebar-overlay { 
+    position: fixed; 
+    top: 0; 
+    left: 0; 
+    width: 100vw; 
+    height: 100vh; 
+    background: rgba(0,0,0,0.4); 
+    z-index: 1030; 
+    display: none; 
+}
+
+/* Layout Utilities & Cards */
+.page-header {
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    margin-bottom: 25px; 
+    border-bottom: 2px solid #e5e7eb; 
+    padding-bottom: 15px;
+}
+
+.page-title { 
+    font-size: 28px; 
+    font-weight: 700; 
+    color: #111827; 
+    margin: 0;
+}
+
+.dashboard-grid { 
+    display: grid; 
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); 
+    gap: 24px; 
+}
+
+.card-custom { 
+    border-radius: 12px; 
+    padding: 24px; 
+    color: #fff; 
+    display: flex; 
+    justify-content: space-between; 
+    align-items: center; 
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.1); 
+}
+
+.card-blue { background: linear-gradient(135deg, #3b82f6, #1d4ed8); }
+.card-green { background: linear-gradient(135deg, #10b981, #047857); }
+
+.card-info h3 { 
+    font-size: 14px; 
+    text-transform: uppercase; 
+    opacity: 0.8; 
+    font-weight: 600; 
+    margin-bottom: 8px; 
+    letter-spacing: 0.5px; 
+}
+
+.card-info h2 { 
+    font-size: 42px; 
+    font-weight: 800; 
+    line-height: 1; 
+}
+
+/* Form & Table Components */
+.card-panel {
+    background: white; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); 
+    padding: 30px; 
+}
+
+.card-table-wrap {
+    background: white; 
+    border-radius: 12px; 
+    box-shadow: 0 4px 6px -1px rgba(0,0,0,0.05); 
+    overflow: hidden;
+}
+
+.table-responsive {
+    overflow-x: auto;
+}
+
+.admin-table {
+    width: 100%; 
+    border-collapse: collapse; 
+    text-align: left; 
+    font-size: 14px;
+}
+
+.admin-table thead tr {
+    background-color: #f8fafc; 
+    border-bottom: 1px solid #e2e8f0; 
+    color: #64748b;
+}
+
+.admin-table th, .admin-table td {
+    padding: 16px 24px;
+}
+
+.admin-table tbody tr {
+    border-bottom: 1px solid #f1f5f9; 
+    color: #334155;
+}
+
+.badge {
+    padding: 6px 12px; 
+    border-radius: 9999px; 
+    font-size: 12px; 
+    font-weight: 600;
+}
+
+.badge-success { background-color: #dcfce7; color: #15803d; }
+.badge-warning { background-color: #fef3c7; color: #b45309; }
+
+.btn {
+    display: inline-block;
+    padding: 10px 20px; 
+    text-decoration: none; 
+    border-radius: 6px; 
+    font-weight: 600; 
+    font-size: 14px;
+    cursor: pointer;
+    border: none;
+    transition: background 0.2s;
+}
+
+.btn-sm {
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.btn-primary { background-color: #2563eb; color: white; }
+.btn-primary:hover { background-color: #1d4ed8; }
+.btn-success { background-color: #10b981; color: white; width: 100%; }
+.btn-success:hover { background-color: #059669; }
+.btn-secondary { color: #475569; border: 1px solid #cbd5e1; background: white; }
+.btn-secondary:hover { background-color: #f8fafc; }
+.btn-danger { color: #dc2626; border: 1px solid #fca5a5; background: white; }
+.btn-danger:hover { background-color: #fef2f2; }
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-label {
+    display: block; 
+    font-weight: 600; 
+    color: #475569; 
+    margin-bottom: 8px; 
+    font-size: 14px;
+}
+
+.form-control {
+    width: 100%; 
+    padding: 12px; 
+    border: 1px solid #cbd5e1; 
+    border-radius: 6px; 
+    font-size: 14px; 
+    outline: none; 
+    transition: border 0.2s;
+}
+
+.form-control.is-invalid {
+    border-color: #ef4444;
+}
+
+.error-text {
+    color: #ef4444; 
+    font-size: 13px; 
+    font-weight: 500; 
+    margin-top: 6px;
+}
+
+.feedback-layout {
+    display: flex; 
+    flex-wrap: wrap; 
+    gap: 30px;
+}
+
+/* Screen Mobile Rules */
+@media (max-width: 991.98px) {
+    .sidebar { transform: translateX(-100%); }
+    .sidebar.show { transform: translateX(0); }
+    .main-wrapper { margin-left: 0; }
+    .menu-toggle { display: block; }
+    .sidebar-overlay.show { display: block; }
+    .main-content { padding: 20px; }
+    .top-navbar { padding: 0 20px; }
+}
